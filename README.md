@@ -2,41 +2,39 @@
 Fake news detection using an LSTM network and word embeddings, built with Python, TensorFlow and Keras.
 # Fake News Detection using LSTM
 
-A deep learning project that classifies news articles as **real** or **fake**.
+Classifies news articles as **real** or **fake**, comparing a TF-IDF + Logistic
+Regression baseline with an LSTM network.
 
 **Author:** Shahzaib Arain
 
-## Overview
-The model reads news text and uses word embeddings with a Long Short-Term
-Memory (LSTM) network to predict whether an article is real or fake.
-
 ## Dataset
-- Source: [Dataset name](dataset link)
-- Size: ___ articles
+[Fake and Real News Dataset](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset)
+from Kaggle (`Fake.csv` and `True.csv`). Labels: 0 = fake, 1 = real.
 
-## Workflow
-1. Load and clean the text
-2. Tokenize and pad the sequences
-3. Split into training and test sets
-4. Train an Embedding + LSTM model
-5. Evaluate on the test set
+## Method
+1. Combine and shuffle both files.
+2. Lowercase the text, remove punctuation and English stopwords, and tokenize with NLTK.
+3. Split the data 80/20 into training and test sets.
+4. **Baseline:** TF-IDF (5,000 features) + Logistic Regression.
+5. **LSTM:** vocabulary of 5,000, sequence length 300, Embedding (128),
+   LSTM (64), Dropout (0.3), sigmoid output.
+6. Train for 5 epochs, batch size 128, with 10% validation split.
 
-## Tools
-Python, TensorFlow, Keras, NumPy, Pandas, Matplotlib
-
-## Results
-| Metric    | Score |
-|-----------|-------|
-| Accuracy  | ___   |
-| Precision | ___   |
-| Recall    | ___   |
-| F1 score  | ___   |
-
-## How to run
-1. Download the notebook and the dataset.
-2. Open the notebook in Kaggle or Jupyter.
-3. Update the dataset path and run all cells.
+## Results (8,980 test articles)
+| Model                        | Test accuracy |
+|------------------------------|---------------|
+| TF-IDF + Logistic Regression | 98.69%        |
+| LSTM                         | 99.70%        |
 
 ## Limitations
-The model learns patterns from its training data. It does not verify facts,
-and it may perform poorly on new topics or other sources.
+- The high scores may not carry over to real-world news. Many real articles
+  contain a "(Reuters)" tag, which the model can use as a shortcut.
+- Small wording changes to short sentences can flip the prediction.
+- The tokenizer and TF-IDF vectorizer were fitted before the train/test split.
+- The model learns writing patterns. It does not check facts.
+
+## Tools
+Python, TensorFlow/Keras, scikit-learn, NLTK, Pandas, Matplotlib
+
+## How to run
+Open the notebook on Kaggle, add the dataset above, and run all cells.
